@@ -1,0 +1,107 @@
+version: "v0.4"
+project:
+  name: "Perfect-power products with fewer factors than the exponent"
+  description: >-
+    For each fixed 1 < k < d, classify the minimum deletions from 1 through n
+    needed to avoid products of k factors equal to a perfect dth power.
+    Both the distinct and repeated conventions have order n^(k/d) precisely
+    for pairs and cubes. A minimum of a finite geometric sum times a real power
+    determines the normalised limits for all pairs of parameters.
+  authors: ["Baris Ari"]
+  responsible_maintainers: ["Baris Ari"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11N25"]
+sources:
+  - title: "Problem 34 on products that are perfect powers, Math Research v1.1.0"
+    type: other
+    id: "https://github.com/barislabs/math-research/tree/0545356616ba9d342d22ea55d9ad5499a58d7636/problem-34"
+    relationship: formalizes
+    note: >-
+      The three statements express the classification recorded in these release
+      notes. This project contains a port of the accompanying Lean development.
+  - title: "Product representation of perfect cubes"
+    authors: ["Zsigmond György Fleiner", "Márk Hunor Juhász", "Blanka Kövér",
+              "Péter Pál Pach", "Csaba Sándor"]
+    type: paper
+    id: "https://arxiv.org/abs/2405.12088"
+    location: "European Journal of Combinatorics 134 (2026), 104342, Problem 34"
+    relationship: background
+    note: "Problem 28 in the preprint. The classification answers the proposed bounds."
+  - title: "Products of Two Integers Avoiding Perfect Powers"
+    authors: ["Quan-Hui Yang", "Lilu Zhao"]
+    type: paper
+    id: "https://arxiv.org/abs/2608.11921"
+    relationship: background
+    note: >-
+      Earlier two-factor asymptotics already disprove the general proposed order.
+      The present proof establishes just the pair limits needed here internally.
+related_formalizations:
+  - id: "https://github.com/barislabs/math-research/tree/0545356616ba9d342d22ea55d9ad5499a58d7636/Problem34"
+    relationship: adapts
+    note: "Same classification and original proof development, previously checked in Lean 4.33.1."
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2608.11921"
+    relationship: independent
+    note: "Google DeepMind previously formalised Yang and Zhao. No import from that project."
+status:
+  scope: >-
+    Both factor conventions for fixed integers 1 < k < d. The minimum of the
+    threshold expression is attained. Its comparison with 2 determines the ratio
+    limit, including a common finite positive value at (2,3). For k=2 and d>=4
+    we prove divergence on the proposed scale, without the finer logarithmic
+    asymptotic of Yang and Zhao. No uniformity in k or d is asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.2 Sol", "OpenAI GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean, Mathlib, scripted checks, separate development and review agents"
+      cost:
+        wall_time: "Not tracked across sessions"
+        spend_usd: "Not tracked"
+        hardware: "Local machine and hosted model inference"
+      prompting_notes: >-
+        Classify every fixed pair under both conventions, prove the pair inputs,
+        check the original formulation and reproduce the results with pinned tools.
+  spend_usd: "Not tracked"
+  notes: >-
+    Baris Ari directed the project through BarisLabs and set its goals and checks.
+    Codex agents researched the literature, developed the mathematical arguments,
+    wrote the Lean code and explanatory material, ported the development and ran
+    the verification. Separate AI agents reviewed the original proofs.
+fidelity:
+  divergences: >-
+    Use deletion minima in place of n minus the maximum avoiding-set size.
+    Complementation is proved in Problem34.deletionCount_complement_card.
+    Exempt blocks of d identical factors are impossible for k < d.
+review:
+  status: "AI-assisted internal review"
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    Separate AI review of the original development and the port. An independent
+    agent compared the quantifiers, constants, both factor rules and changed proofs.
+    No human mathematical review, priority claim or endorsement by the source
+    authors is asserted.
+alignment:
+  namespace: Problem34
+  statements:
+    - source: "BarisLabs v1.1.0, normalised limit classification"
+      lean: Problem34.problem34_limit_classification
+      module: Solution
+      status: proved
+      note: "Limits for both conventions, with the exact equality case and common constant."
+    - source: "BarisLabs v1.1.0, two-sided bounds"
+      lean: Problem34.problem34_theta_iff
+      module: Solution
+      status: proved
+      note: "Classifies each convention separately."
+    - source: "Fleiner et al., Problem 34"
+      lean: Problem34.problem34_published_iff
+      module: Solution
+      status: proved
+      note: "The simultaneous inequalities in the published question hold exactly at (2,3)."
+
